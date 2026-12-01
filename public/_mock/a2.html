@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="_base.css"><style>
+body{background:#141315;color:#EDEDEF}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:#fff;border-bottom:3px solid;border-image:linear-gradient(90deg,#E12229,#6E2B38 45%,#C7CBCF 75%,#8E9397) 1}.top img{height:58px}
+.top nav{display:flex;gap:34px;font-size:15.5px;font-weight:600;color:#3F3E40}.top .btn{background:#E12229;color:#fff;min-height:44px}
+.logo{font-family:Jost;font-weight:600;letter-spacing:.32em;font-size:13px;color:#9EA0A5}.logo b{font-size:26px;letter-spacing:-.02em;color:#fff;margin-right:12px}
+.stage{position:relative;height:calc(100vh - 89px);min-height:640px;overflow:hidden}
+.giant{position:absolute;left:3vw;bottom:-6vw;font:700 41vw/0.8 Jost,sans-serif;letter-spacing:-.06em;color:#232225;white-space:nowrap;user-select:none}
+.giant span{background:linear-gradient(180deg,#2C2B2F,#1B1A1D);-webkit-background-clip:text;color:transparent}
+svg.rib{position:absolute;inset:0;width:100%;height:100%}
+.copy{position:absolute;left:48px;top:6vh;max-width:640px;display:grid;gap:22px}
+.copy h1{font-size:clamp(46px,5.4vw,82px);font-weight:600;color:#fff}
+.copy h1 em{font-style:normal;background:linear-gradient(90deg,#E12229,#ff6a5f);-webkit-background-clip:text;color:transparent}
+.copy p{font-size:19px;color:#B9BABE;max-width:50ch}
+.copy .ctas{display:flex;gap:12px}.b1{background:#fff;color:#141315}.b2{border:1.5px solid #4A494E;color:#fff}
+.tiles{position:absolute;right:48px;bottom:7vh;display:grid;gap:14px;width:420px}
+.tile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.sw{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font:700 15px Jost,sans-serif}.tile b{font-family:Jost;font-size:22px;color:#fff;display:block}.tile span{font-size:13.5px;color:#9EA0A5}.tile i{font-style:normal;color:#9EA0A5;font-size:22px}
+.crm .sw{background:#16181B;border:2px solid #C8F25A}.hr .sw{background:#1E4A3A;border:2px solid #E8892B}
+@media(max-width:700px){.top{padding:10px 18px}.top img{height:44px}.top nav{display:none}.copy{left:18px;right:18px;top:3vh}.copy h1{font-size:44px}.tiles{left:18px;right:18px;width:auto;bottom:4vh}.giant{font-size:68vw;bottom:24vh}.copy .ctas{flex-wrap:wrap}}
+</style></head><body>
+<div class="top"><img src="../assets/img/logo.png" alt="AIO Interactive"><nav><a>AIO CRM</a><a>AIO Software</a><a>About</a><a>Contact</a></nav><a class="btn">Book a demo</a></div>
+<div class="stage">
+ <div class="giant"><span>AIO</span></div>
+ <svg class="rib" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice"><defs>
+  <linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#E12229"/><stop offset=".6" stop-color="#A8222D"/><stop offset="1" stop-color="#5A2230"/></linearGradient>
+  <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#6B6F74"/><stop offset=".35" stop-color="#E4E6E8"/><stop offset=".6" stop-color="#7D8287"/><stop offset="1" stop-color="#CFD3D6"/></linearGradient></defs>
+  <path d="M-60 700 C 220 520, 360 760, 640 560 S 980 140, 1180 260 S 1400 520, 1520 300 L1520 340 C 1400 560, 1180 330, 980 270 S 690 620, 640 610 S 230 600, -60 760Z" fill="url(#s)" opacity=".85"/>
+  <path d="M-60 760 C 260 600, 420 820, 720 620 S 1120 160, 1300 40 L 1270 10 L 1400 -30 L 1360 90 L 1330 66 C 1140 220, 1000 650, 740 680 S 270 680, -60 810Z" fill="url(#r)"/>
+ </svg>
+ <div class="copy"><h1>Software that moves Singapore SMEs <em>upward</em></h1><p>AIO CRM wins and bills your customers. AIO Software hires, pays and looks after your team. Both set up for you, by us, since 2014.</p><div class="ctas"><a class="btn b1">Book a free demo</a><a class="btn b2">See both products</a></div></div>
+ <div class="tiles"><a class="tile crm"><i class="sw" style="font-style:normal;color:#C8F25A">CRM</i><div><b>AIO CRM</b><span>Leads, quotes, PayNow invoices, campaigns</span></div><i>→</i></a><a class="tile hr"><i class="sw" style="font-style:normal;color:#F3A24B">HR</i><div><b>AIO Software</b><span>Hiring, contracts, leave, payroll with CPF</span></div><i>→</i></a></div>
+</div></body></html>
