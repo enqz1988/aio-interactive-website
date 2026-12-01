@@ -1,0 +1,7 @@
+{
+  // aio-interactive.com: plain HTML pages in public/. The contact form posts straight to Web3Forms.
+  "name": "aio-interactive-website",
+  "compatibility_date": "2026-11-03",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "workers_dev": true
+}
