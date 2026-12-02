@@ -437,3 +437,4 @@ body.dock-on .wa { opacity: 0; pointer-events: none; }
   .day-track { grid-auto-columns: 82%; padding-inline: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .js .dockx-panel.on { animation: none; } }
+.foot-brand .foot-line { font: 600 20px/1.25 var(--head); color: var(--ink); max-width: 22ch; }
