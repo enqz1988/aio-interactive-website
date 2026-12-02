@@ -47,3 +47,30 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
 })();
+
+// AIO CRM page: the dock switches what's on the screen above it.
+(function () {
+  var dock = document.querySelector('.dock[role=tablist]');
+  if (!dock) return;
+  document.documentElement.classList.add('js');
+  var tabs = [].slice.call(dock.querySelectorAll('[role=tab]'));
+  function show(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.classList.toggle('on', on);
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { show(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) { e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+  var sec = document.getElementById('dock');
+  if (sec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { document.body.classList.toggle('dock-on', es[0].isIntersecting); }, { threshold: 0.15 }).observe(sec);
+  }
+})();
