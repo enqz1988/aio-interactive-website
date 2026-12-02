@@ -31,3 +31,19 @@
       .finally(function () { send.disabled = false; send.textContent = 'Send my enquiry'; });
   });
 })();
+
+// Product pages: underline the feature you're reading in the menu at the top.
+(function () {
+  var links = document.querySelectorAll('.modnav a[href^="#"]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[e.target.id]; if (a) { a.classList.add('on'); var ul = a.closest('ul'); ul.scrollTo({ left: a.parentNode.offsetLeft - 24, behavior: 'smooth' }); }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();

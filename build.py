@@ -22,13 +22,19 @@ PAGES = {
     "index.html": ("AIO Interactive | CRM and HR software for Singapore SMEs",
                    "AIO Interactive makes AIO CRM and AIO Software: simple CRM and HR systems for Singapore SMEs, set up for you and supported locally since 2014.",
                    "home"),
+    "aio-crm.html": ("AIO CRM | Leads, quotations, PayNow invoices and campaigns for Singapore SMEs",
+                     "AIO CRM brings leads, customers, quotations, PayNow and InvoiceNow invoices, email campaigns and GST reports into one simple system, set up for you in Singapore.",
+                     "crm"),
+    "aio-software.html": ("AIO Software | Hiring, leave, claims and payroll with CPF for Singapore SMEs",
+                          "AIO Software covers hiring with a careers page and AI CV reading, contracts signed online, MOM leave, claims and payroll with CPF and SDL, with free staff self-service.",
+                          "software"),
 }
 
 MENU = [("crm", "/aio-crm", "AIO CRM"), ("software", "/aio-software", "AIO Software"),
         ("about", "/about", "About"), ("contact", "/#contact", "Contact")]
 
 
-def head(title: str, desc: str) -> str:
+def head(title: str, desc: str, key: str = "home") -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -46,7 +52,7 @@ def head(title: str, desc: str) -> str:
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>"""
+<body class="page-{key}">"""
 
 
 def nav(active: str) -> str:
@@ -97,7 +103,7 @@ def fill(text: str) -> str:
 def build() -> None:
     for name, (title, desc, key) in PAGES.items():
         body = fill((SRC / name.replace(".html", ".body.html")).read_text())
-        html = head(title, desc) + nav(key) + "\n" + body.strip() + "\n" + footer()
+        html = head(title, desc, key) + nav(key) + "\n" + body.strip() + "\n" + footer()
         (OUT / name).write_text(html)
         print("built", name, len(html) // 1024, "KB")
 
