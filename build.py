@@ -28,6 +28,15 @@ PAGES = {
     "aio-software.html": ("AIO Software | Hiring, leave, claims and payroll with CPF for Singapore SMEs",
                           "AIO Software covers hiring with a careers page and AI CV reading, contracts signed online, MOM leave, claims and payroll with CPF and SDL, with free staff self-service.",
                           "software"),
+    "about.html": ("About us | AIO Interactive",
+                   "AIO Interactive Pte Ltd makes AIO CRM and AIO Software in Singapore, and sets each one up for every client.",
+                   "about"),
+    "privacy.html": ("Privacy notice | AIO Interactive",
+                     "How AIO Interactive Pte Ltd collects, uses and protects personal data under Singapore's PDPA.",
+                     "privacy"),
+    "404.html": ("Page not found | AIO Interactive",
+                 "We couldn't find that page.",
+                 "404"),
 }
 
 MENU = [("crm", "/aio-crm", "AIO CRM"), ("software", "/aio-software", "AIO Software"),
@@ -82,7 +91,7 @@ def footer() -> str:
       <p class="foot-line">Run the business, not the paperwork.</p>
       <p>Made in Singapore for SMEs, with a real team a WhatsApp away. Since 2014.</p>
     </div>
-    <div><h4>Products</h4><ul><li><a href="/aio-crm">AIO CRM</a></li><li><a href="/aio-software">AIO Software</a></li><li><a href="/#how">How we set you up</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
+    <div><h4>Products</h4><ul><li><a href="/aio-crm">AIO CRM</a></li><li><a href="/aio-software">AIO Software</a></li><li><a href="/#how">How we set you up</a></li><li><a href="https://crm.aio-interactive.com/guide/">AIO CRM user guide</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/#contact">Contact us</a></li><li><a href="/#contact">Book a demo</a></li><li><a href="/privacy">Privacy notice</a></li></ul></div>
     <div><h4>Visit us</h4><p>{a1}<br>{a2}<br>{a3}</p><p class="foot-contact"><a href="tel:+{WA}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
   </div>
