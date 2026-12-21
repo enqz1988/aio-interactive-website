@@ -32,20 +32,38 @@
   });
 })();
 
-// Product pages: underline the feature you're reading in the menu at the top.
+// Product pages: the step tabs (Hire, Sign, Manage, Pay) and the screen switcher inside each step.
+// Without the script every step shows in turn with its first screen, so nothing is lost.
 (function () {
-  var links = document.querySelectorAll('.modnav a[href^="#"]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var map = {};
-  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.classList.remove('on'); });
-      var a = map[e.target.id]; if (a) { a.classList.add('on'); var ul = a.closest('ul'); ul.scrollTo({ left: a.parentNode.offsetLeft - 24, behavior: 'smooth' }); }
+  var list = document.querySelector('.journey-tabs[role=tablist]');
+  if (list) {
+    var tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
+    var show = function (t, focus) {
+      tabs.forEach(function (b) {
+        var on = b === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = !on;
+      });
+      if (focus) t.focus();
+      var r = t.getBoundingClientRect(); if (r.left < 0 || r.right > window.innerWidth) list.scrollTo({ left: t.offsetLeft - 20, behavior: 'smooth' });
+    };
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(b); });
+      b.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    show(tabs[0]);
+  }
+  document.querySelectorAll('.stage').forEach(function (stage) {
+    var btns = stage.querySelectorAll('.views button');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        stage.querySelectorAll('.stage-screen img[data-v]').forEach(function (img) { img.hidden = img.getAttribute('data-v') !== b.getAttribute('data-img'); });
+      });
+    });
+  });
 })();
 
 // AIO CRM page: the dock switches what's on the screen above it.

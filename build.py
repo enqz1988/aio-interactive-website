@@ -39,6 +39,8 @@ PAGES = {
                  "404"),
 }
 
+THEME = {"software": "t-sw", "crm": "t-crm"}
+
 MENU = [("crm", "/aio-crm", "AIO CRM"), ("software", "/aio-software", "AIO Software"),
         ("about", "/about", "About"), ("contact", "/#contact", "Contact")]
 
@@ -54,14 +56,15 @@ def head(title: str, desc: str, key: str = "home") -> str:
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}/assets/img/crm-home.jpg">
-<meta name="theme-color" content="#2B2A2C">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body class="page-{key}">"""
+<body class="page-{key} {THEME.get(key, '')}">
+<a class="skip" href="#main">Skip to content</a>"""
 
 
 def nav(active: str) -> str:
@@ -95,7 +98,7 @@ def footer() -> str:
     <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/#contact">Contact us</a></li><li><a href="/#contact">Book a demo</a></li><li><a href="/privacy">Privacy notice</a></li></ul></div>
     <div><h4>Visit us</h4><p>{a1}<br>{a2}<br>{a3}</p><p class="foot-contact"><a href="tel:+{WA}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
   </div>
-  <div class="wrap legal"><span>© 2026 AIO Interactive Pte Ltd · Singapore</span><a href="/privacy">Privacy notice</a></div>
+  <div class="wrap legal"><span>© 2026 AIO Interactive Pte Ltd, Singapore</span><a href="/privacy">Privacy notice</a></div>
 </footer>
 
 <a class="wa" href="https://wa.me/{WA}?text=Hi%20AIO%20Interactive%2C%20I%27d%20like%20to%20know%20more%20about%20your%20software." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span>WhatsApp us</span></a>
@@ -113,7 +116,7 @@ def fill(text: str) -> str:
 def build() -> None:
     for name, (title, desc, key) in PAGES.items():
         body = fill((SRC / name.replace(".html", ".body.html")).read_text())
-        html = head(title, desc, key) + nav(key) + "\n" + body.strip() + "\n" + footer()
+        html = head(title, desc, key) + nav(key) + '\n<main id="main">\n' + body.strip() + "\n</main>\n" + footer()
         (OUT / name).write_text(html)
         print("built", name, len(html) // 1024, "KB")
 
