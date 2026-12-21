@@ -55,7 +55,7 @@ def head(title: str, desc: str, key: str = "home") -> str:
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}/assets/img/crm-home.jpg">
+<meta property="og:image" content="{SITE}/assets/img/og.jpg">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
