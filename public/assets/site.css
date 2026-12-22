@@ -393,3 +393,24 @@ footer p + p { margin-top: 10px; }
 .wrap.legal { background-image: linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)); }
 .journey-tabs.dock { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 980px) { .journey-tabs.dock { grid-template-columns: repeat(6, minmax(132px, 1fr)); } }
+
+/* tour video: one short film per product page */
+.tour { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.tour video { width: 100%; height: auto; display: block; border-radius: var(--r); background: #000; box-shadow: var(--shot); }
+.tour .lead { margin-top: 16px; }
+.tour .more { margin-top: 20px; }
+@media (max-width: 900px) { .tour { grid-template-columns: minmax(0, 1fr); } }
+
+/* security page */
+.sec-tight { padding-block: clamp(40px, 5vw, 64px); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.proof > div { padding: 20px 24px 0 0; display: grid; gap: 6px; align-content: start; }
+.proof > div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+.proof b { font: 600 clamp(28px, 3vw, 40px)/1.05 var(--head); letter-spacing: -.01em; }
+.proof span { color: var(--muted); font-size: 15.5px; }
+.sec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
+.sec-block { display: grid; gap: 4px; align-content: start; padding-top: 18px; border-top: 1px solid var(--ink); }
+.sec-block .ticks { margin-top: 12px; }
+.sec-block .ticks li { font-size: 16px; color: var(--ink-2); }
+@media (max-width: 980px) { .sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof > div:nth-child(3) { padding-left: 0; border-left: 0; } .proof > div:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 20px; } }
+@media (max-width: 600px) { .sec-grid, .proof { grid-template-columns: minmax(0, 1fr); } .proof > div, .proof > div + div { padding-left: 0; border-left: 0; } .proof > div + div { border-top: 1px solid var(--rule); margin-top: 20px; } }
