@@ -43,6 +43,8 @@ PAGES = {
 }
 
 THEME = {"software": "t-sw", "crm": "t-crm"}
+# on a product page, "Book a demo" opens the form with that product already chosen
+DEMO = {"software": "/?product=software&amp;request=demo#contact", "crm": "/?product=crm&amp;request=demo#contact"}
 
 MENU = [("crm", "/aio-crm", "AIO CRM|Sales and invoicing"), ("software", "/aio-software", "AIO Software|HR and payroll"),
         ("about", "/about", "About"), ("contact", "/#contact", "Contact")]
@@ -86,7 +88,7 @@ def nav(active: str) -> str:
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul id="menu">
 {items}
-      <li class="menu-cta"><a class="btn primary" href="/#contact">Book a demo</a></li>
+      <li class="menu-cta"><a class="btn primary" href="{DEMO.get(active, '/#contact')}">Book a demo</a></li>
     </ul>
   </div>
 </div>"""
@@ -125,6 +127,8 @@ def build() -> None:
     for name, (title, desc, key) in PAGES.items():
         body = fill((SRC / name.replace(".html", ".body.html")).read_text())
         html = head(title, desc, key) + nav(key) + '\n<main id="main">\n' + body.strip() + "\n</main>\n" + footer()
+        if key in DEMO:
+            html = html.replace('<a href="/#contact">Book a demo</a>', f'<a href="{DEMO[key]}">Book a demo</a>')
         (OUT / name).write_text(html)
         print("built", name, len(html) // 1024, "KB")
 
