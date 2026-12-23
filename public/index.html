@@ -22,8 +22,8 @@
     <a class="brand" href="/" aria-label="AIO Interactive home"><img src="/assets/img/logo.png" alt="AIO Interactive" width="640" height="434"></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul id="menu">
-      <li><a href="/aio-crm">AIO CRM</a></li>
-      <li><a href="/aio-software">AIO Software</a></li>
+      <li><a href="/aio-crm"><span class="nl">AIO CRM</span><small>Sales and invoicing</small></a></li>
+      <li><a href="/aio-software"><span class="nl">AIO Software</span><small>HR and payroll</small></a></li>
       <li><a href="/about">About</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li class="menu-cta"><a class="btn primary" href="/#contact">Book a demo</a></li>
@@ -35,7 +35,7 @@
   <div class="wrap hhero-in">
     <div class="hhero-copy">
       <h1>CRM and HR software for Singapore SMEs</h1>
-      <p class="lead">AIO CRM for your customers and invoices. AIO Software for hiring, leave and payroll. Set up for you by our team in Singapore, since 2014.</p>
+      <p class="lead">AIO CRM for your customers and invoices. AIO Software for hiring, leave and payroll. Our Singapore team imports your records, sets up your software and trains your staff.</p>
       <div class="ctas">
         <a class="btn" href="#contact">Book a free demo</a>
         <a class="btn ghost" href="#products">See both products</a>
@@ -146,30 +146,29 @@
 
 <section class="sec" id="contact">
   <div class="wrap contact-in">
-    <div class="contact-copy">
+    <div class="contact-head">
       <h2>Book a free demo</h2>
-      <p class="lead" style="margin-top:18px">Tell us which product you're interested in and we'll get back to you, usually within one working day.</p>
-      <dl class="contact-list">
-        <div><dt>Call or WhatsApp</dt><dd><a href="https://wa.me/6596709917" target="_blank" rel="noopener">+65 9670 9917</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:sales@aio-interactive.com">sales@aio-interactive.com</a></dd></div>
-        <div><dt>Office</dt><dd>2 Kallang Avenue, #07-11, CT Hub, Singapore 339407</dd></div>
-      </dl>
+      <p class="lead" style="margin-top:18px">Tell us which product you're interested in. We usually reply within one working day.</p>
     </div>
-    <form class="form" action="https://api.web3forms.com/submit" method="POST">
+    <form class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="WEB3FORMS_KEY_FOR_SALES">
       <input type="hidden" name="subject" value="New enquiry from aio-interactive.com">
       <input type="hidden" name="from_name" value="AIO Interactive website">
+      <input type="hidden" name="request" value="Demo">
+      <input type="hidden" name="plan" value="">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-for" hidden></p>
       <div class="row2">
         <label>Your name<input name="name" required autocomplete="name"></label>
         <label>Company<input name="company" required autocomplete="organization"></label>
       </div>
       <div class="row2">
-        <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        <label>Mobile<input type="tel" name="phone" required autocomplete="tel"></label>
+        <label>Email<input type="email" name="email" autocomplete="email"></label>
+        <label>Mobile<input type="tel" name="phone" autocomplete="tel"></label>
       </div>
+      <p class="hint">Give us an email or a mobile number, whichever you prefer.</p>
       <fieldset class="pickbox"><legend>I'm interested in</legend>
-        <label><input type="checkbox" name="interest[]" value="AIO CRM" checked> AIO CRM</label>
+        <label><input type="checkbox" name="interest[]" value="AIO CRM"> AIO CRM</label>
         <label><input type="checkbox" name="interest[]" value="AIO Software"> AIO Software</label>
       </fieldset>
       <label><span>Anything we should know? <span class="opt">Optional</span></span><textarea name="message" rows="3"></textarea></label>
@@ -177,6 +176,11 @@
       <button class="btn" type="submit">Send my enquiry</button>
       <p class="form-msg" role="status" hidden></p>
     </form>
+    <dl class="contact-list">
+      <div><dt>Call or WhatsApp</dt><dd><a href="https://wa.me/6596709917" target="_blank" rel="noopener">+65 9670 9917</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:sales@aio-interactive.com">sales@aio-interactive.com</a></dd></div>
+      <div><dt>Office</dt><dd>2 Kallang Avenue, #07-11, CT Hub, Singapore 339407</dd></div>
+    </dl>
   </div>
 </section>
 </main>

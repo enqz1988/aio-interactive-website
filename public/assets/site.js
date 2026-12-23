@@ -11,25 +11,63 @@
 
   var form = document.querySelector('form.form');
   if (!form) return;
+  var send = form.querySelector('button[type=submit]'), msg = form.querySelector('.form-msg');
+  var boxes = form.querySelectorAll('input[name="interest[]"]');
+  var forLine = form.querySelector('.form-for');
+  var names = { crm: 'AIO CRM', software: 'AIO Software' }, plans = { '10-users': '10 Users', 'unlimited': 'Unlimited Users' };
+
+  // Buttons on the product pages link here with ?product=…&plan=…&request=… so the form keeps the buyer's choices.
+  var q = new URLSearchParams(location.search), product = q.get('product'), plan = q.get('plan'), request = q.get('request');
+  var applyChoice = function () {
+    if (names[product]) boxes.forEach(function (b) { b.checked = b.value === names[product]; });
+    var isQuote = request === 'quote';
+    form.elements.request.value = isQuote ? 'Quotation' : 'Demo';
+    form.elements.plan.value = plans[plan] ? (names[product] ? names[product] + ', ' : '') + plans[plan] : '';
+    if (names[product]) {
+      forLine.hidden = false;
+      forLine.innerHTML = (isQuote ? 'Quotation for ' : 'Demo of ') + names[product] + (plans[plan] ? ', ' + plans[plan] : '') +
+        '<span>Change the ticks below if you\u2019re interested in both.</span>';
+      form.elements.subject.value = (isQuote ? 'Quotation request: ' : 'Demo request: ') + names[product] + (plans[plan] ? ', ' + plans[plan] : '');
+    }
+    send.textContent = isQuote ? (product === 'software' ? 'Get my HR quote' : product === 'crm' ? 'Get my CRM quote' : 'Get my quote') : 'Send my enquiry';
+  };
+  applyChoice();
+
+  var fail = function (text, el) { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = text; if (el) { el.classList.add('bad'); el.focus(); } };
+  form.addEventListener('input', function (e) { e.target.classList && e.target.classList.remove('bad'); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var msg = form.querySelector('.form-msg'), send = form.querySelector('button[type=submit]');
+    msg.hidden = true; msg.className = 'form-msg';
+    var f = form.elements;
+    if (!f.name.value.trim()) return fail('Please tell us your name.', f.name);
+    if (!f.company.value.trim()) return fail('Please tell us your company.', f.company);
+    var email = f.email.value.trim(), phone = f.phone.value.trim();
+    if (!email && !phone) return fail('Please give us an email or a mobile number so we can reply.', f.email);
+    if (email && !f.email.checkValidity()) return fail('That email address doesn\u2019t look right.', f.email);
+    if (phone && phone.replace(/\D/g, '').length < 8) return fail('That mobile number looks too short.', f.phone);
     var picked = form.querySelectorAll('input[name="interest[]"]:checked');
-    if (!picked.length) { msg.hidden = false; msg.textContent = 'Please tick at least one product.'; return; }
-    send.disabled = true; send.textContent = 'Sending…'; msg.hidden = true;
+    if (!picked.length) return fail('Please tick at least one product.');
+    var label = send.textContent;
+    send.disabled = true; send.textContent = 'Sending\u2026';
     var data = new FormData(form);
     data.set('interest', Array.prototype.map.call(picked, function (x) { return x.value; }).join(', '));
     data.delete('interest[]');
+    if (!data.get('plan')) data.delete('plan');
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         msg.hidden = false;
-        if (j.success) { form.reset(); msg.textContent = 'Thank you. We’ll be in touch soon.'; }
-        else { msg.textContent = 'Sorry, that didn’t send. Please WhatsApp or email us instead.'; }
+        if (j.success) { form.reset(); applyChoice(); msg.textContent = 'Thank you. We\u2019ll be in touch soon, usually within one working day.'; }
+        else { fail('Sorry, that didn\u2019t send. Please WhatsApp or email us instead.'); }
       })
-      .catch(function () { msg.hidden = false; msg.textContent = 'Sorry, that didn’t send. Please WhatsApp or email us instead.'; })
-      .finally(function () { send.disabled = false; send.textContent = 'Send my enquiry'; });
+      .catch(function () { fail('Sorry, that didn\u2019t send. Please WhatsApp or email us instead.'); })
+      .finally(function () { send.disabled = false; send.textContent = label; });
   });
+
+  // Hide the floating WhatsApp button while the form is on screen, so it never covers a field.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { document.body.classList.toggle('form-in-view', es[0].isIntersecting); }, { threshold: 0.05 }).observe(form);
+  }
 })();
 
 // Product pages: the step tabs (Hire, Sign, Manage, Pay) and the screen switcher inside each step.
