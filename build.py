@@ -44,7 +44,7 @@ PAGES = {
 
 THEME = {"software": "t-sw", "crm": "t-crm"}
 
-MENU = [("crm", "/aio-crm", "AIO CRM"), ("software", "/aio-software", "AIO Software"),
+MENU = [("crm", "/aio-crm", "AIO CRM|Sales and invoicing"), ("software", "/aio-software", "AIO Software|HR and payroll"),
         ("about", "/about", "About"), ("contact", "/#contact", "Contact")]
 
 
@@ -70,9 +70,14 @@ def head(title: str, desc: str, key: str = "home") -> str:
 <a class="skip" href="#main">Skip to content</a>"""
 
 
+def label_html(label: str) -> str:
+    name, _, what = label.partition("|")
+    return f'<span class="nl">{name}</span><small>{what}</small>' if what else name
+
+
 def nav(active: str) -> str:
     items = "\n".join(
-        f'      <li><a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a></li>'
+        f'      <li><a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label_html(label)}</a></li>'
         for key, href, label in MENU)
     return f"""
 <div class="topbar">

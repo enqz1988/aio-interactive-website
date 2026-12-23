@@ -333,7 +333,7 @@ footer p + p { margin-top: 10px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
 .steps li { padding: 22px 24px 8px 0; display: grid; gap: 8px; align-content: start; }
 .steps li + li { padding-left: 24px; border-left: 1px solid var(--rule); }
-.steps .n { font: 600 15px/1 var(--head); color: var(--red); font-variant-numeric: tabular-nums; }
+.steps .n { font: 600 15px/1 var(--head); color: var(--acc); font-variant-numeric: tabular-nums; }
 .steps p { color: var(--muted); font-size: 16px; }
 @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li:nth-child(3) { padding-left: 0; border-left: 0; } .steps li:nth-child(n+3) { border-top: 1px solid var(--rule); } }
 @media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .steps li, .steps li + li { padding-left: 0; border-left: 0; } .steps li + li { border-top: 1px solid var(--rule); } }
@@ -414,3 +414,23 @@ footer p + p { margin-top: 10px; }
 .sec-block .ticks li { font-size: 16px; color: var(--ink-2); }
 @media (max-width: 980px) { .sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof > div:nth-child(3) { padding-left: 0; border-left: 0; } .proof > div:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 20px; } }
 @media (max-width: 600px) { .sec-grid, .proof { grid-template-columns: minmax(0, 1fr); } .proof > div, .proof > div + div { padding-left: 0; border-left: 0; } .proof > div + div { border-top: 1px solid var(--rule); margin-top: 20px; } }
+
+/* menu: product name with what it is underneath */
+.nav ul a:not(.btn) { line-height: 1.15; }
+.nav ul a small { display: block; font-size: 12px; font-weight: 500; color: var(--faint); margin-top: 2px; }
+@media (max-width: 860px) { .nav ul a small { display: inline; margin: 0 0 0 8px; font-size: 13.5px; } }
+
+/* contact: on phones the form comes straight after the heading, details below */
+.contact-in { grid-template-areas: "head form" "list form"; grid-template-rows: auto 1fr; }
+.contact-head { grid-area: head; }
+.contact-in .form { grid-area: form; }
+.contact-in .contact-list { grid-area: list; align-self: start; margin-top: 0; }
+@media (max-width: 900px) { .contact-in { grid-template-areas: "head" "form" "list"; grid-template-rows: none; } .contact-in .contact-list { margin-top: 8px; } }
+.form-for { padding: 12px 14px; border-radius: var(--r-sm); background: #fff; border-left: 3px solid var(--ink); font-weight: 600; }
+.form-for span { display: block; font-weight: 400; color: var(--muted); font-size: 14.5px; }
+.form .hint { font-size: 14px; color: var(--muted); margin-top: -8px; }
+.form .bad { border-color: #B42318 !important; }
+.form-msg.err { color: #B42318; }
+/* keep the WhatsApp button off the form while someone is filling it in */
+.wa { transition: opacity .2s, transform .2s; }
+body.form-in-view .wa { opacity: 0; transform: translateY(16px); pointer-events: none; }
