@@ -1,0 +1,17 @@
+# Pages from the old aio-interactive.com, sent to their new homes (301 = moved for good)
+/about-us              /about           301
+/about-us/*            /about           301
+/why-choose-us         /about           301
+/why-choose-us/*       /about           301
+/crm-software          /aio-crm         301
+/crm-software/*        /aio-crm         301
+/contacts              /#contact        301
+/contacts/*            /#contact        301
+/contact-us            /#contact        301
+/contact-us/*          /#contact        301
+/help                  /#faq            301
+/help/*                /#faq            301
+/it-services           /                301
+/it-services/*         /                301
+/home                  /                301
+/home/*                /                301
